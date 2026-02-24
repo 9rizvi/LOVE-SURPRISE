@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-color: #ffe6f0;
+      padding: 50px;
+      overflow: hidden;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    #bouquet {
+      display: none;
+      margin-top: 30px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity:0;}
+      to {opacity:1;}
+    }
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: float 3s linear infinite;
+    }
+    @keyframes float {
+      0% {transform: translateY(0px);}
+      100% {transform: translateY(-600px);}
+    }
+  </style>
+</head>
+<body>
+
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>Hi Beautiful ❤️</h1>
+
+  <div id="step1">
+    <p>What is your name?</p>
+    <input type="text" id="nameInput">
+    <br>
+    <button onclick="nextStep()">Next</button>
+  </div>
+
+  <div id="step2" style="display:none;">
+    <p id="loveQuestion"></p>
+    <input type="text" id="loveInput">
+    <br>
+    <button onclick="nextStep2()">Next</button>
+  </div>
+
+  <div id="step3" style="display:none;">
+    <p>What is your favorite memory with me?</p>
+    <input type="text" id="memoryInput">
+    <br>
+    <button onclick="showBouquet()">Show Surprise 💐</button>
+  </div>
+
+  <div id="bouquet">
+    <h2>For You 💐</h2>
+    <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d" width="300">
+    <p id="finalMessage"></p>
+  </div>
+
+<script>
+// Floating hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.innerHTML = "❤️";
+  document.body.appendChild(heart);
+  setTimeout(()=> heart.remove(),3000);
+}
+setInterval(createHeart, 300);
+
+function nextStep() {
+  var name = document.getElementById("nameInput").value;
+  if(name == "") return;
+  
+  document.getElementById("step1").style.display = "none";
+  document.getElementById("step2").style.display = "block";
+  document.getElementById("loveQuestion").innerHTML =
+    name + ", how much do you love me? ❤️";
+}
+
+function nextStep2(){
+  var love = document.getElementById("loveInput").value;
+  if(love=="") return;
+  document.getElementById("step2").style.display="none";
+  document.getElementById("step3").style.display="block";
+}
+
+function showBouquet() {
+  var name = document.getElementById("nameInput").value;
+  var love = document.getElementById("loveInput").value;
+  var memory = document.getElementById("memoryInput").value;
+
+  document.getElementById("step3").style.display = "none";
+  document.getElementById("bouquet").style.display = "block";
+  
+  document.getElementById("finalMessage").innerHTML =
+    `Wow ${name}, I loved hearing "${memory}". Your love (${love}) makes my world brighter ❤️`;
+}
+</script>
+
+</body>
+</html>
